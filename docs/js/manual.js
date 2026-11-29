@@ -1,6 +1,10 @@
-/* Player manual page: renders manual/MANUAL.md into manual.html.
+/* Markdown pages: renders a Markdown file into the page's #manual article,
+ * with a contents list in #toc.
  *
- * To update the manual, replace docs/manual/MANUAL.md. No HTML editing needed.
+ * The file comes from the article's data-src attribute (default
+ * manual/MANUAL.md). manual.html shows the player manual and developers.html
+ * the developer guide (developers/DEVELOPERS.md). To update either, replace
+ * the Markdown file. No HTML editing needed.
  *
  * Screenshot placeholders in the manual are lines like
  *   > 📷 **Screenshot needed:** `screenshots/<id>.png`. What to capture.
@@ -11,6 +15,7 @@
  */
 (function () {
   var SRC = "manual/MANUAL.md";
+  var BASE = "manual/";
 
   // GitHub-style heading ids, so links like (#11-dependencies-and-optional-packs) work.
   function slug(text, used) {
@@ -41,17 +46,17 @@
       var fig = document.createElement("figure");
       fig.className = "shot";
       fig.setAttribute("data-shot", m[1]);
-      fig.setAttribute("data-dirs", "manual/screenshots,img/shots");
+      fig.setAttribute("data-dirs", BASE + "screenshots,img/shots");
       fig.setAttribute("data-what", what);
       q.parentNode.replaceChild(fig, q);
       window.STShots.build(fig);
     }
 
-    // Real images in the markdown are relative to manual/.
+    // Real images in the markdown are relative to the Markdown file's folder.
     var imgs = root.querySelectorAll("img");
     for (var j = 0; j < imgs.length; j++) {
       var src = imgs[j].getAttribute("src") || "";
-      if (!/^(https?:|\/|data:)/.test(src)) imgs[j].setAttribute("src", "manual/" + src);
+      if (!/^(https?:|\/|data:)/.test(src)) imgs[j].setAttribute("src", BASE + src);
     }
 
     // Tables get the site's table style and scroll on small screens.
@@ -119,14 +124,18 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    var article = document.getElementById("manual");
+    SRC = article.getAttribute("data-src") || SRC;
+    BASE = SRC.replace(/[^\/]*$/, "");
+    var page = location.pathname.split("/").pop() || "manual.html";
     fetch(SRC, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(render)
       .catch(function () {
         document.getElementById("manual").innerHTML =
-          '<div class="note"><b>The manual could not be loaded.</b> If you opened this file straight from disk, ' +
+          '<div class="note"><b>This page could not be loaded.</b> If you opened this file straight from disk, ' +
           'browsers block that. Run <code>python -m http.server</code> in the <code>docs</code> folder and open ' +
-          '<code>http://localhost:8000/manual.html</code>, or read <a href="manual/MANUAL.md">MANUAL.md</a> directly.</div>';
+          '<code>http://localhost:8000/' + page + '</code>, or read <a href="' + SRC + '">' + SRC.split("/").pop() + '</a> directly.</div>';
       });
   });
 })();

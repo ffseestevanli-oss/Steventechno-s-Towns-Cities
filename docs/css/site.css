@@ -276,3 +276,20 @@ body.final .shot:not(.loaded) { display: none; }
   .manual-toc.open nav { display: block; max-height: 60vh; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 6px; }
   .manual-body { padding: 22px 18px; }
 }
+
+/* ---------- code blocks (developer guide) ---------- */
+.manual-body pre {
+  background: #23272f;
+  color: #e6e9ef;
+  border-radius: 10px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  font-size: .86rem;
+  line-height: 1.5;
+  margin: 0 0 1.2em;
+  tab-size: 4;
+}
+.manual-body pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.dev-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2em; }
+.dev-badges span { font: 700 .8rem/1 ui-monospace, Consolas, monospace; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; padding: 6px 10px; border-radius: 999px; }
+.manual-body :not(pre) > code { overflow-wrap: break-word; }
