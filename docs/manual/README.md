@@ -1,6 +1,6 @@
 # Player manual
 
-`MANUAL.md` is the full player manual for Steventechno's Towns & Cities, checked against build 324 (lua, README.md and docs/ in st_homeconstruct/, plus the To The Urbs! 003 README). One file, twelve numbered sections, so it can be split per page if the site wants that.
+`MANUAL.md` is the full player manual for Steventechno's Towns & Cities, checked against build 364, Towns & Cities 1.2.2 (lua, docs/ and changelogs in st_homeconstruct/, plus the Games n' Fun 067 README in expansions/games/). To The Urbs! is left out until it's released. One file, twelve numbered sections, so it can be split per page if the site wants that.
 
 ## Screenshot placeholders
 
@@ -29,7 +29,7 @@ Each placeholder in MANUAL.md is a blockquote line starting `> 📷 **Screenshot
 - `screenshots/settings-lothiding.png`. A town seen from far away with Lot Hiding on Low Detail: far houses as simple shapes.
 - `screenshots/mp-limits.png`. The admin Limits window listing players with Unlock / Lock buttons.
 - `screenshots/mp-preview.png`. Another player's wall drag shown in blue with their name over it.
-- `screenshots/urbs-bus.png`. A To The Urbs! bus pulled up at a bus shelter with its doors open, and a traffic light on the corner of a crossroads.
+- `screenshots/gnf-arcade.png`. A game room with a row of arcade cabinets, a pinball machine and a pool table, and two players on the couch playing a split-screen console game on the TV.
 
 ## Links still to fill in
 
@@ -45,6 +45,10 @@ Workshop links for this addon, the OST, the Electronics Pack, House Pack 3 and B
 
 ## Build 324 update
 
-Added: the Active Lot and the redesigned Performance page, lot preview style, Move lot, lot categories and stock lots, diagonal wall changes, walls cut under roofs and walls at B1, roof joining, ridge heights and Half Gable, the Ceilings tool, Settings → Keybinds, the L / Shift+L / O / hotbar keys, Shift+wheel resizing, the warning banner, half-grid furniture snapping, hand cursors, the light switch color and intensity menu, door sounds, window widths and outside decorations, the dining room set, flags, diagonal fences, new fence styles and wide gates, the backsplash, 32x32 pools, Wiremod, interior shading, radial menus, Decent Vehicle support and a To The Urbs! section (buses, bus stops, traffic lights, skyscrapers off lots).
+Added: the Active Lot and the redesigned Performance page, lot preview style, Move lot, lot categories and stock lots, diagonal wall changes, walls cut under roofs and walls at B1, roof joining, ridge heights and Half Gable, the Ceilings tool, Settings → Keybinds, the L / Shift+L / O / hotbar keys, Shift+wheel resizing, the warning banner, half-grid furniture snapping, hand cursors, the light switch color and intensity menu, door sounds, window widths and outside decorations, the dining room set, flags, diagonal fences, new fence styles and wide gates, the backsplash, 32x32 pools, Wiremod, interior shading, radial menus, Decent Vehicle support. The To The Urbs! section was taken out (not released yet) and replaced by a Games n' Fun section (console, PC and arcade games, game tables, game lights, its settings).
 
-Still out of date in the addon's own docs (not changed): docs/ROOFS.md still says Lean-to and doesn't describe joining, ridge heights or the Ceilings tool; docs/BASEMENTS.md still says a turned saved lot drops its basement (fixed, see docs/LOTS.md).
+## Build 364 update (1.2.2)
+
+Added: Free Look (C) and the live ceiling preview, roofs trimming to diagonal walls, ridge height on [ ] and Alt+wheel, picking up a placed roof, roof cut-outs and Adjust, lot Trash, the Forest tool, Plants & Trees (32 plants), curtains and archways 1 to 8 tiles wide, the new 1x window lineup (old 2- and 3-tile styles removed), Alt+wheel window height and picture frame size, right-click deleting in every placing tool, per-song Build / Furnish / Both / Off, the music fade on F2 / F3, a Computers (ST-OS) section, Settings renamed to Graphics and Performance with Custom lighting system, Tree LOD and Room hiding, furniture batching, Decent Vehicle built in (Settings → Vehicles), Infmap support, and Grand Vehicular Thief 6 in the Games n' Fun section.
+
+Still out of date in the addon's own docs (not changed): docs/BASEMENTS.md still says a turned saved lot drops its basement (fixed, see docs/LOTS.md).
